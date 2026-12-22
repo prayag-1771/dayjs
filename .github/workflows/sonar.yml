@@ -21,7 +21,10 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      # The analysis must still run when some of the project's own tests fail (dayjs has a DST test
+      # that already fails on its dev branch): Jest writes the coverage report either way.
       - run: npx jest --coverage --coverageReporters=lcov --coverageDirectory=coverage
+        continue-on-error: true
       - uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
