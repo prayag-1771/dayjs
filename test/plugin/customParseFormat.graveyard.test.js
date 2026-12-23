@@ -1,5 +1,6 @@
 import dayjs from '../../src'
 import customParseFormat from '../../src/plugin/customParseFormat'
+import weekOfYear from '../../src/plugin/weekOfYear'
 
 dayjs.extend(customParseFormat)
 
@@ -97,4 +98,15 @@ test('graveyard: BlockStatement at L96 does nothing when a locale ordinal matche
   dayjs.locale({ name: 'hundred-based-ordinal', ordinal: n => `[${n + 100}th]` }, null, true)
   const result = dayjs('2018-05-115th', 'YYYY-MM-Do', 'hundred-based-ordinal')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-15')
+})
+
+dayjs.extend(customParseFormat)
+dayjs.extend(weekOfYear)
+
+it('graveyard: StringLiteral at L101 parses week token w correctly', () => {
+  const input = '2020 5'
+  const format = 'YYYY w'
+  const parsed = dayjs(input, format)
+  expect(parsed.isValid()).toBe(true)
+  expect(parsed.week()).toBe(5)
 })
