@@ -110,3 +110,11 @@ it('graveyard: StringLiteral at L101 parses week token w correctly', () => {
   expect(parsed.isValid()).toBe(true)
   expect(parsed.week()).toBe(5)
 })
+
+dayjs.extend(customParseFormat)
+
+it('graveyard: EqualityOperator at L117 matchIndex <= 1 invalidates first month', () => {
+  const input = 'January'
+  const format = 'MMMM'
+  expect(dayjs(input, format).isValid()).toBe(true)
+})
