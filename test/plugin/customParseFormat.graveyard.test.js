@@ -32,6 +32,13 @@ test('graveyard: UnaryOperator at L25 subtracts the offset minutes instead of ad
   expect(result.toISOString()).toBe('2018-05-02T13:45:00.000Z')
 })
 
+test('graveyard: BooleanLiteral at L94 ignores the locale ordinal function when parsing Do', () => {
+  // ordinal labels are zero-based, so '4d' names the 5th day of the month
+  dayjs.locale({ name: 'zero-based-ordinal', ordinal: n => `${n - 1}d` }, null, true)
+  const result = dayjs('2018-05-4d', 'YYYY-MM-Do', 'zero-based-ordinal')
+  expect(result.date()).toBe(5)
+})
+
 test('graveyard: Regex at L93 keeps every digit of a multi-digit Do day with an upper-case suffix', () => {
   const result = dayjs('2018-05-12TH', 'YYYY-MM-Do')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-12')
