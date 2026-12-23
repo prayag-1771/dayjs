@@ -1,0 +1,28 @@
+import dayjs from '../../src'
+import customParseFormat from '../../src/plugin/customParseFormat'
+
+dayjs.extend(customParseFormat)
+
+test('graveyard: Regex at L10 parses digits for the Y year token', () => {
+  const result = dayjs('2001-05-02', 'Y-MM-DD')
+  expect(result.format('YYYY-MM-DD')).toBe('2001-05-02')
+})
+
+test('graveyard: Regex at L11 keeps the offset minutes when parsing Z', () => {
+  const result = dayjs('2018-05-02 10:00 +0130', 'YYYY-MM-DD HH:mm ZZ')
+  expect(result.toISOString()).toBe('2018-05-02T08:30:00.000Z')
+})
+
+test('graveyard: Regex at L11 drops the minutes of a colon-separated offset at the end of input', () => {
+  const result = dayjs('2018-05-02 01:02:03 +01:30', 'YYYY-MM-DD HH:mm:ss Z')
+  expect(result.valueOf()).toBe(1525217523000)
+})
+
+test('graveyard: EqualityOperator at L18 maps two-digit year 68 to 2068', () => {
+  expect(dayjs('68', 'YY').year()).toBe(2068)
+})
+
+test('graveyard: ArithmeticOperator at L25 adds the offset minutes to the offset hours', () => {
+  const result = dayjs('2018-05-02 01:02:03 +01:30', 'YYYY-MM-DD HH:mm:ss Z')
+  expect(result.toISOString()).toBe('2018-05-01T23:32:03.000Z')
+})
