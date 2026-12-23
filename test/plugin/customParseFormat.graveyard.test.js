@@ -118,3 +118,8 @@ it('graveyard: EqualityOperator at L117 matchIndex <= 1 invalidates first month'
   const format = 'MMMM'
   expect(dayjs(input, format).isValid()).toBe(true)
 })
+
+test('graveyard: ArrayDeclaration at L122 parses Y token correctly', () => {
+  const result = dayjs('2018', 'Y')
+  expect(result.year()).toBe(2018)
+})
