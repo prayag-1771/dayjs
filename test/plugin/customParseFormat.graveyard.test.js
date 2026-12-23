@@ -129,3 +129,9 @@ it('graveyard: Regex at L3 correctly parses single week token w', () => {
   const format = 'YYYY-[w]w'
   expect(dayjs(input, format).isValid()).toBe(true)
 })
+
+dayjs.extend(customParseFormat)
+
+it('graveyard: Regex at L3 YYY parses 3-digit year properly instead of falling back to YY', () => {
+  expect(dayjs('201', 'YYY').year()).toBe(1901)
+})
