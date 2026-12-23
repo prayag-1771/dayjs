@@ -14,3 +14,7 @@ test('graveyard: Regex at L12 rejects duration string with trailing characters',
 test('graveyard: Regex at L12 parses years with an explicit sign', () => {
   expect(dayjs.duration('P+1Y').toISOString()).toBe('P1Y')
 })
+
+test('graveyard: Regex at L12 parses multi-digit years', () => {
+  expect(dayjs.duration('P12Y').asMilliseconds()).toBe(378432000000)
+})
