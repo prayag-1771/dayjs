@@ -27,3 +27,8 @@ test('graveyard: StringLiteral at L196 set in UTC mode uses local time', () => {
   const d = dayjs.utc('2020-01-01T00:00:00.000Z').set('hour', 10)
   expect(d.toISOString()).toBe('2020-01-01T10:00:00.000Z')
 })
+
+test('graveyard: EqualityOperator at L281 noon is formatted as PM', () => {
+  const noon = dayjs(new Date(2020, 0, 1, 12, 0, 0))
+  expect(noon.format('A a')).toBe('PM pm')
+})
