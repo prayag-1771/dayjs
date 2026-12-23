@@ -146,3 +146,8 @@ test('graveyard: ArrayDeclaration at L101 parses week token w with match1to2 and
   expect(result.isValid()).toBe(true)
   expect(result.week()).toBe(5)
 })
+
+test('graveyard: StringLiteral at L122 adds the year input correctly for Y token', () => {
+  const result = dayjs('2020', 'Y')
+  expect(result.year()).toBe(2020)
+})
