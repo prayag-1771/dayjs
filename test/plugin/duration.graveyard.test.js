@@ -66,3 +66,7 @@ describe('duration graveyard tests', () => {
     expect(dayjs.duration({ years: -1 }).toISOString()).toBe('-P1Y')
   })
 })
+
+test('graveyard: LogicalOperator at L149 negative hours produces negative sign in ISO string', () => {
+  expect(dayjs.duration({ hours: -1 }).toISOString()).toBe('-PT1H')
+})
