@@ -36,3 +36,7 @@ test('graveyard: EqualityOperator at L281 noon is formatted as PM', () => {
 test('graveyard: UnaryOperator at L288 YY gives last two digits of a three-digit year', () => {
   expect(dayjs(new Date(999, 0, 1)).format('YY')).toBe('99')
 })
+
+test('graveyard: ConditionalExpression at L291 M formats a single-digit month without padding', () => {
+  expect(dayjs(new Date(2020, 0, 1)).format('M')).toBe('1')
+})
