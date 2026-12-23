@@ -58,3 +58,11 @@ test('graveyard: Regex at L13 keeps brackets around escaped format text', () => 
 test('graveyard: ConditionalExpression at L149 negative hours produces negative sign in ISO string', () => {
   expect(dayjs.duration({ hours: -1 }).toISOString()).toBe('-PT1H')
 })
+
+dayjs.extend(duration)
+
+describe('duration graveyard tests', () => {
+  it('graveyard: ConditionalExpression at L149 negative years makes toISOString start with minus', () => {
+    expect(dayjs.duration({ years: -1 }).toISOString()).toBe('-P1Y')
+  })
+})
