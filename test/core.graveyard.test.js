@@ -52,3 +52,15 @@ test('graveyard: ArithmeticOperator at L353 day diff across a DST change loses a
   spy.mockRestore()
   expect(days).toBe(1)
 })
+
+test('graveyard: ArithmeticOperator at L369 week diff across a DST change loses a week', () => {
+  const start = new Date(Date.UTC(2020, 2, 28, 0))
+  const end = new Date(Date.UTC(2020, 3, 3, 23))
+  // simulate clocks moving forward one hour between start and end, whatever the host time zone
+  const spy = jest.spyOn(Date.prototype, 'getTimezoneOffset').mockImplementation(function () {
+    return this.valueOf() < end.valueOf() ? 0 : -60
+  })
+  const weeks = dayjs(end).diff(start, 'week')
+  spy.mockRestore()
+  expect(weeks).toBe(1)
+})
