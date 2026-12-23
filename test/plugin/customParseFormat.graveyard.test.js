@@ -70,3 +70,10 @@ test('graveyard: EqualityOperator at L95 never runs the ordinal lookup, keeping 
   const result = dayjs('2018-05-12ult', 'YYYY-MM-Do', 'countdown-ordinal-20')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-20')
 })
+
+test('graveyard: BlockStatement at L95 leaves a matched locale ordinal unassigned to the day', () => {
+  // ordinal labels are offset by 100, so '103rd' names the 3rd day of the month
+  dayjs.locale({ name: 'offset-ordinal', ordinal: n => `${n + 100}[rd]` }, null, true)
+  const result = dayjs('2018-05-103rd', 'YYYY-MM-Do', 'offset-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-03')
+})
