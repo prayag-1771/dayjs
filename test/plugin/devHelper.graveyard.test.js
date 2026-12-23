@@ -59,3 +59,9 @@ it('graveyard: ConditionalExpression at L12 does not warn for non-4-digit number
   dayjs(123456789)
   expect(consoleSpy).not.toHaveBeenCalledWith('Guessing you may want to parse the Year 123456789, you should pass it as a String 123456789, not a Number. Otherwise, 123456789 will be treated as a Unix timestamp')
 })
+
+it('graveyard: LogicalOperator at L12 does not warn for non-number values with length 4', () => {
+  const consoleSpy = jest.spyOn(console, 'warn')
+  dayjs('1234')
+  expect(consoleSpy).not.toHaveBeenCalledWith('Guessing you may want to parse the Year 1234, you should pass it as a String 1234, not a Number. Otherwise, 1234 will be treated as a Unix timestamp')
+})
