@@ -30,3 +30,7 @@ test('graveyard: Regex at L12 parses multi-digit weeks', () => {
 test('graveyard: Regex at L12 parses days with an explicit plus sign', () => {
   expect(dayjs.duration('P+1D').asMilliseconds()).toBe(86400000)
 })
+
+test('graveyard: Regex at L12 parses multi-digit days', () => {
+  expect(dayjs.duration('P12D').asDays()).toBe(12)
+})
