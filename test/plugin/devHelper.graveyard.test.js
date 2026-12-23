@@ -95,3 +95,17 @@ it('graveyard: ConditionalExpression at L15 does not warn when only one argument
   dayjs('2020')
   expect(consoleSpy).not.toHaveBeenCalledWith('To parse a date-time string like 2020 using the given format, you should enable customParseFormat plugin first. https://day.js.org/docs/en/parse/string-format')
 })
+
+it('graveyard: LogicalOperator at L15 does not warn when only one argument is passed even if customParseFormat is loaded', () => {
+  const pluginBackup = dayjs.Ls
+  // Temporarily ensure customParseFormat is NOT present on d.p (dayjs plugin state)
+  const hasCustomParseFormat = dayjs.p.customParseFormat
+  dayjs.p.customParseFormat = true
+  try {
+    const consoleSpy = jest.spyOn(console, 'warn')
+    dayjs('2020')
+    expect(consoleSpy).not.toHaveBeenCalledWith('To parse a date-time string like 2020 using the given format, you should enable customParseFormat plugin first. https://day.js.org/docs/en/parse/string-format')
+  } finally {
+    dayjs.p.customParseFormat = hasCustomParseFormat
+  }
+})
