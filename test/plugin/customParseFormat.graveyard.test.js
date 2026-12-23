@@ -1,3 +1,4 @@
+import MockDate from 'mockdate'
 import dayjs from '../../src'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import weekOfYear from '../../src/plugin/weekOfYear'
@@ -156,4 +157,11 @@ test('graveyard: Regex at L158 keeps a closing bracket inside an escaped literal
   // only the outer brackets escape, so the literal is 'Q]1' and its digit is not part of the year
   const result = dayjs('Q]12018-05-02', '[Q]1]YYYY-MM-DD')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-02')
+})
+
+test('graveyard: EqualityOperator at L193 month 00 rolls back to December of the previous year', () => {
+  MockDate.set(new Date(2019, 5, 20))
+  const result = dayjs('00-15', 'MM-DD')
+  MockDate.reset()
+  expect(result.format('YYYY-MM-DD')).toBe('2019-06-15')
 })
