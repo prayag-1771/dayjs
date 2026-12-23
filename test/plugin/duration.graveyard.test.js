@@ -6,3 +6,15 @@ dayjs.extend(duration)
 test('graveyard: Regex at L12 parses duration with leading garbage', () => {
   expect(dayjs.duration('abcP1D').toISOString()).toBe('P0D')
 })
+
+test('graveyard: Regex at L12 rejects duration string with trailing characters', () => {
+  expect(dayjs.duration('P1Y2M3DT4H5M6SABC').asMilliseconds()).toBeNaN()
+})
+
+test('graveyard: Regex at L12 parses years with an explicit sign', () => {
+  expect(dayjs.duration('P+1Y').toISOString()).toBe('P1Y')
+})
+
+test('graveyard: Regex at L12 parses multi-digit years', () => {
+  expect(dayjs.duration('P12Y').asMilliseconds()).toBe(378432000000)
+})
