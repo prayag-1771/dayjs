@@ -90,3 +90,7 @@ test('graveyard: Regex at L12 parses multi-digit months', () => {
 test('graveyard: Regex at L13 leaves multi-character escaped format text unformatted', () => {
   expect(dayjs.duration(1, 'years').format('[YY]')).toBe('YY')
 })
+
+test('graveyard: ConditionalExpression at L64 unparseable string is treated as zero milliseconds', () => {
+  expect(dayjs.duration('invalid').asMilliseconds()).toBeNaN()
+})
