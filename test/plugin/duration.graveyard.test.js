@@ -82,3 +82,27 @@ describe('duration graveyard', () => {
 test('graveyard: ConditionalExpression at L149 negative months produces negative sign in ISO string', () => {
   expect(dayjs.duration({ months: -1 }).toISOString()).toBe('-P1M')
 })
+
+test('graveyard: Regex at L12 parses multi-digit months', () => {
+  expect(dayjs.duration('P11M').toISOString()).toBe('P11M')
+})
+
+test('graveyard: Regex at L13 leaves multi-character escaped format text unformatted', () => {
+  expect(dayjs.duration(1, 'years').format('[YY]')).toBe('YY')
+})
+
+test('graveyard: ConditionalExpression at L64 unparseable string is treated as zero milliseconds', () => {
+  expect(dayjs.duration('invalid').asMilliseconds()).toBeNaN()
+})
+
+test('graveyard: CallExpression at L66 no-argument duration formats as all zeros', () => {
+  expect(dayjs.duration().format()).toBe('0000-00-00T00:00:00')
+})
+
+test('graveyard: LogicalOperator at L149 negative years with positive months loses minus sign', () => {
+  expect(dayjs.duration({ years: -1, months: 2 }).toISOString()).toBe('-P1Y2M')
+})
+
+test('graveyard: ConditionalExpression at L195 milliseconds() does not wrap overflow from object input', () => {
+  expect(dayjs.duration({ milliseconds: 1500 }).milliseconds()).toBe(500)
+})
