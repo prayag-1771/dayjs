@@ -135,3 +135,8 @@ dayjs.extend(customParseFormat)
 it('graveyard: Regex at L3 YYY parses 3-digit year properly instead of falling back to YY', () => {
   expect(dayjs('201', 'YYY').year()).toBe(1901)
 })
+
+test('graveyard: Regex at L10 parses a signed year with plus sign correctly', () => {
+  const result = dayjs('+2019-05-02', 'Y-MM-DD')
+  expect(result.format('YYYY-MM-DD')).toBe('2019-05-02')
+})
