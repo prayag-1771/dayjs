@@ -21,3 +21,8 @@ test('graveyard: Regex at L11 drops the minutes of a colon-separated offset at t
 test('graveyard: EqualityOperator at L18 maps two-digit year 68 to 2068', () => {
   expect(dayjs('68', 'YY').year()).toBe(2068)
 })
+
+test('graveyard: ArithmeticOperator at L25 adds the offset minutes to the offset hours', () => {
+  const result = dayjs('2018-05-02 01:02:03 +01:30', 'YYYY-MM-DD HH:mm:ss Z')
+  expect(result.toISOString()).toBe('2018-05-01T23:32:03.000Z')
+})
