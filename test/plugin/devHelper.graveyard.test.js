@@ -135,6 +135,13 @@ it('graveyard: ConditionalExpression at L22 warns about an unloaded locale when 
   expect(consoleSpy).not.toHaveBeenCalled()
 })
 
+it('graveyard: ConditionalExpression at L23 does not warn when setting an already loaded locale', () => {
+  const consoleSpy = jest.spyOn(console, 'warn')
+  consoleSpy.mockClear()
+  dayjs.locale('en')
+  expect(consoleSpy).not.toHaveBeenCalled()
+})
+
 it('graveyard: EqualityOperator at L15 does not warn when only one argument is passed', () => {
   const consoleSpy = jest.spyOn(console, 'warn')
   dayjs('2020')
