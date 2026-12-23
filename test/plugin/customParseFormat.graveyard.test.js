@@ -7,3 +7,8 @@ test('graveyard: Regex at L10 parses digits for the Y year token', () => {
   const result = dayjs('2001-05-02', 'Y-MM-DD')
   expect(result.format('YYYY-MM-DD')).toBe('2001-05-02')
 })
+
+test('graveyard: Regex at L11 keeps the offset minutes when parsing Z', () => {
+  const result = dayjs('2018-05-02 10:00 +0130', 'YYYY-MM-DD HH:mm ZZ')
+  expect(result.toISOString()).toBe('2018-05-02T08:30:00.000Z')
+})
