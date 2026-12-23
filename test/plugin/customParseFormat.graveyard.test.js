@@ -140,3 +140,9 @@ test('graveyard: Regex at L10 parses a signed year with plus sign correctly', ()
   const result = dayjs('+2019-05-02', 'Y-MM-DD')
   expect(result.format('YYYY-MM-DD')).toBe('2019-05-02')
 })
+
+test('graveyard: ArrayDeclaration at L101 parses week token w with match1to2 and addInput', () => {
+  const result = dayjs('5', 'w')
+  expect(result.isValid()).toBe(true)
+  expect(result.week()).toBe(5)
+})
