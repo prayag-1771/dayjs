@@ -1,8 +1,6 @@
 import MockDate from 'mockdate'
 import dayjs from '../../src'
-import customParseFormat from '../../src/plugin/customParseFormat'
 import devHelper from '../../src/plugin/devHelper'
-import localeData from '../../src/plugin/localeData'
 
 dayjs.extend(devHelper)
 
@@ -19,9 +17,7 @@ global.console.warn = jest.genMockFunction()
 it('graveyard: ConditionalExpression at L9 does not warn when string length is not 13', () => {
   const consoleSpy = jest.spyOn(console, 'warn')
   dayjs('123456789012') // string of length 12
-  expect(consoleSpy).not.toHaveBeenCalledWith(
-    'To parse a Unix timestamp like 123456789012, you should pass it as a Number. https://day.js.org/docs/en/parse/unix-timestamp-milliseconds'
-  )
+  expect(consoleSpy).not.toHaveBeenCalledWith('To parse a Unix timestamp like 123456789012, you should pass it as a Number. https://day.js.org/docs/en/parse/unix-timestamp-milliseconds')
 })
 
 dayjs.extend(devHelper)
@@ -97,7 +93,6 @@ it('graveyard: ConditionalExpression at L15 does not warn when only one argument
 })
 
 it('graveyard: LogicalOperator at L15 does not warn when only one argument is passed even if customParseFormat is loaded', () => {
-  const pluginBackup = dayjs.Ls
   // Temporarily ensure customParseFormat is NOT present on d.p (dayjs plugin state)
   const hasCustomParseFormat = dayjs.p.customParseFormat
   dayjs.p.customParseFormat = true

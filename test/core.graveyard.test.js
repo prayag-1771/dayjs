@@ -1,4 +1,3 @@
-import MockDate from 'mockdate'
 import dayjs from '../src'
 import utc from '../src/plugin/utc'
 

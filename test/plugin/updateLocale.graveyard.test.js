@@ -1,8 +1,6 @@
 import MockDate from 'mockdate'
-import moment from 'moment'
 import dayjs from '../../src'
 import updateLocale from '../../src/plugin/updateLocale'
-import localizedFormat from '../../src/plugin/localizedFormat'
 import '../../src/locale/zh-cn'
 
 dayjs.extend(updateLocale)
