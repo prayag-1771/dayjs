@@ -12,3 +12,8 @@ test('graveyard: Regex at L11 keeps the offset minutes when parsing Z', () => {
   const result = dayjs('2018-05-02 10:00 +0130', 'YYYY-MM-DD HH:mm ZZ')
   expect(result.toISOString()).toBe('2018-05-02T08:30:00.000Z')
 })
+
+test('graveyard: Regex at L11 drops the minutes of a colon-separated offset at the end of input', () => {
+  const result = dayjs('2018-05-02 01:02:03 +01:30', 'YYYY-MM-DD HH:mm:ss Z')
+  expect(result.valueOf()).toBe(1525217523000)
+})
