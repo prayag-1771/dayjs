@@ -63,3 +63,10 @@ test('graveyard: EqualityOperator at L95 skips the 31st when matching locale ord
   const result = dayjs('2018-05-1ult', 'YYYY-MM-Do', 'countdown-ordinal')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-31')
 })
+
+test('graveyard: EqualityOperator at L95 never runs the ordinal lookup, keeping the raw digits as the day', () => {
+  // ordinal labels count back from the end of the month, so '12ult' names the 20th
+  dayjs.locale({ name: 'countdown-ordinal-20', ordinal: n => `${32 - n}ult` }, null, true)
+  const result = dayjs('2018-05-12ult', 'YYYY-MM-Do', 'countdown-ordinal-20')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-20')
+})
