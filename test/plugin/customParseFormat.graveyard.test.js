@@ -192,3 +192,9 @@ test('graveyard: BooleanLiteral at L218 devHelper wrongly warns that customParse
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-02')
   warn.mockRestore()
 })
+
+test('graveyard: ConditionalExpression at L244 strict parsing registers a bogus "undefined" locale', () => {
+  // the strict flag is not a locale name, so it must not be loaded as one
+  dayjs('2018-05-02', 'YYYY-MM-DD', true)
+  expect(dayjs().locale('undefined').locale()).toBe('en')
+})
