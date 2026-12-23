@@ -106,3 +106,26 @@ test('graveyard: LogicalOperator at L149 negative years with positive months los
 test('graveyard: ConditionalExpression at L195 milliseconds() does not wrap overflow from object input', () => {
   expect(dayjs.duration({ milliseconds: 1500 }).milliseconds()).toBe(500)
 })
+
+test('graveyard: StringLiteral at L195 milliseconds() ignores the fraction of object input seconds', () => {
+  expect(dayjs.duration({ seconds: 1.5 }).milliseconds()).toBe(500)
+})
+
+test('graveyard: StringLiteral at L268 adding a duration drops the millisecond unit', () => {
+  const originalAdd = dayjs.prototype.add
+  // a user plugin where add() without a unit means days
+  dayjs.extend((option, Dayjs) => {
+    const oldAdd = Dayjs.prototype.add
+    Dayjs.prototype.add = function (value, unit) {
+      return oldAdd.call(this, value, unit || 'day')
+    }
+  })
+  const start = dayjs('2020-01-01T00:00:00.000')
+  const result = start.add(dayjs.duration(1, 'ms'))
+  dayjs.prototype.add = originalAdd
+  expect(result.valueOf() - start.valueOf()).toBe(1)
+})
+
+test('graveyard: ConditionalExpression at L291 subtract with number and unit is treated as a duration', () => {
+  expect(dayjs('2020-01-02').subtract(1, 'day').format('YYYY-MM-DD')).toBe('2020-01-01')
+})
