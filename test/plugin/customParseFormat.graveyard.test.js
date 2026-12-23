@@ -123,3 +123,9 @@ test('graveyard: ArrayDeclaration at L122 parses Y token correctly', () => {
   const result = dayjs('2018', 'Y')
   expect(result.year()).toBe(2018)
 })
+
+it('graveyard: Regex at L3 correctly parses single week token w', () => {
+  const input = '2024-w1'
+  const format = 'YYYY-[w]w'
+  expect(dayjs(input, format).isValid()).toBe(true)
+})
