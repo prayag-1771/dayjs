@@ -10,3 +10,7 @@ test('graveyard: Regex at L12 parses duration with leading garbage', () => {
 test('graveyard: Regex at L12 rejects duration string with trailing characters', () => {
   expect(dayjs.duration('P1Y2M3DT4H5M6SABC').asMilliseconds()).toBeNaN()
 })
+
+test('graveyard: Regex at L12 parses years with an explicit sign', () => {
+  expect(dayjs.duration('P+1Y').toISOString()).toBe('P1Y')
+})
