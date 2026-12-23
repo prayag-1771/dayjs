@@ -94,3 +94,7 @@ test('graveyard: Regex at L13 leaves multi-character escaped format text unforma
 test('graveyard: ConditionalExpression at L64 unparseable string is treated as zero milliseconds', () => {
   expect(dayjs.duration('invalid').asMilliseconds()).toBeNaN()
 })
+
+test('graveyard: CallExpression at L66 no-argument duration formats as all zeros', () => {
+  expect(dayjs.duration().format()).toBe('0000-00-00T00:00:00')
+})
