@@ -106,3 +106,7 @@ test('graveyard: LogicalOperator at L149 negative years with positive months los
 test('graveyard: ConditionalExpression at L195 milliseconds() does not wrap overflow from object input', () => {
   expect(dayjs.duration({ milliseconds: 1500 }).milliseconds()).toBe(500)
 })
+
+test('graveyard: StringLiteral at L195 milliseconds() ignores the fraction of object input seconds', () => {
+  expect(dayjs.duration({ seconds: 1.5 }).milliseconds()).toBe(500)
+})
