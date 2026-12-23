@@ -43,3 +43,10 @@ test('graveyard: Regex at L93 keeps every digit of a multi-digit Do day with an 
   const result = dayjs('2018-05-12TH', 'YYYY-MM-Do')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-12')
 })
+
+test('graveyard: ConditionalExpression at L95 never looks up the Do input among the locale ordinals', () => {
+  // ordinal labels are zero-based, so '30d' names the 31st day of the month
+  dayjs.locale({ name: 'zero-based-ordinal-31', ordinal: n => `[${n - 1}d]` }, null, true)
+  const result = dayjs('2018-05-30d', 'YYYY-MM-Do', 'zero-based-ordinal-31')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-31')
+})
