@@ -89,3 +89,9 @@ it('graveyard: ConditionalExpression at L12 does not warn when number length is 
   dayjs(12345)
   expect(consoleSpy).not.toHaveBeenCalledWith('Guessing you may want to parse the Year 12345, you should pass it as a String 12345, not a Number. Otherwise, 12345 will be treated as a Unix timestamp')
 })
+
+it('graveyard: ConditionalExpression at L15 does not warn when only one argument is passed', () => {
+  const consoleSpy = jest.spyOn(console, 'warn')
+  dayjs('2020')
+  expect(consoleSpy).not.toHaveBeenCalledWith('To parse a date-time string like 2020 using the given format, you should enable customParseFormat plugin first. https://day.js.org/docs/en/parse/string-format')
+})
