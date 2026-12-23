@@ -2,6 +2,7 @@ import MockDate from 'mockdate'
 import dayjs from '../../src'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import weekOfYear from '../../src/plugin/weekOfYear'
+import utc from '../../src/plugin/utc'
 
 dayjs.extend(customParseFormat)
 
@@ -164,4 +165,11 @@ test('graveyard: EqualityOperator at L193 month 00 rolls back to December of the
   const result = dayjs('00-15', 'MM-DD')
   MockDate.reset()
   expect(result.format('YYYY-MM-DD')).toBe('2019-06-15')
+})
+
+test('graveyard: ConditionalExpression at L202 parses UTC input as local time', () => {
+  // only distinguishable when the machine's time zone is not UTC
+  dayjs.extend(utc)
+  const result = dayjs.utc('2018-05-02 01:02:03', 'YYYY-MM-DD HH:mm:ss')
+  expect(result.toISOString()).toBe('2018-05-02T01:02:03.000Z')
 })
