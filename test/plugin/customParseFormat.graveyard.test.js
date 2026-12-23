@@ -173,3 +173,12 @@ test('graveyard: ConditionalExpression at L202 parses UTC input as local time', 
   const result = dayjs.utc('2018-05-02 01:02:03', 'YYYY-MM-DD HH:mm:ss')
   expect(result.toISOString()).toBe('2018-05-02T01:02:03.000Z')
 })
+
+test('graveyard: BlockStatement at L202 drops the early UTC return and falls through to local parsing', () => {
+  dayjs.extend(utc)
+  const result = dayjs.utc('2018-05-02 01:02:03', 'YYYY-MM-DD HH:mm:ss')
+  expect(result.valueOf()).toBe(Date.UTC(2018, 4, 2, 1, 2, 3))
+  // the week token is only applied to local parsing; this also tells the paths apart in a UTC zone
+  const withWeek = dayjs.utc('2018-05-02 30', 'YYYY-MM-DD w')
+  expect(withWeek.format('YYYY-MM-DD')).toBe('2018-05-02')
+})
