@@ -54,3 +54,31 @@ test('graveyard: Regex at L12 parses negative seconds', () => {
 test('graveyard: Regex at L13 keeps brackets around escaped format text', () => {
   expect(dayjs.duration(1, 'years').format('YYYY [a]')).toBe('0001 a')
 })
+
+test('graveyard: ConditionalExpression at L149 negative hours produces negative sign in ISO string', () => {
+  expect(dayjs.duration({ hours: -1 }).toISOString()).toBe('-PT1H')
+})
+
+dayjs.extend(duration)
+
+describe('duration graveyard tests', () => {
+  it('graveyard: ConditionalExpression at L149 negative years makes toISOString start with minus', () => {
+    expect(dayjs.duration({ years: -1 }).toISOString()).toBe('-P1Y')
+  })
+})
+
+test('graveyard: LogicalOperator at L149 negative hours produces negative sign in ISO string', () => {
+  expect(dayjs.duration({ hours: -1 }).toISOString()).toBe('-PT1H')
+})
+
+dayjs.extend(duration)
+
+describe('duration graveyard', () => {
+  it('graveyard: LogicalOperator at L149 negative days results in negative ISO string', () => {
+    expect(dayjs.duration({ days: -1 }).toISOString()).toBe('-P1D')
+  })
+})
+
+test('graveyard: ConditionalExpression at L149 negative months produces negative sign in ISO string', () => {
+  expect(dayjs.duration({ months: -1 }).toISOString()).toBe('-P1M')
+})
