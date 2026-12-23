@@ -1,5 +1,6 @@
 import dayjs from '../../src'
 import customParseFormat from '../../src/plugin/customParseFormat'
+import weekOfYear from '../../src/plugin/weekOfYear'
 
 dayjs.extend(customParseFormat)
 
@@ -97,4 +98,56 @@ test('graveyard: BlockStatement at L96 does nothing when a locale ordinal matche
   dayjs.locale({ name: 'hundred-based-ordinal', ordinal: n => `[${n + 100}th]` }, null, true)
   const result = dayjs('2018-05-115th', 'YYYY-MM-Do', 'hundred-based-ordinal')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-15')
+})
+
+dayjs.extend(customParseFormat)
+dayjs.extend(weekOfYear)
+
+it('graveyard: StringLiteral at L101 parses week token w correctly', () => {
+  const input = '2020 5'
+  const format = 'YYYY w'
+  const parsed = dayjs(input, format)
+  expect(parsed.isValid()).toBe(true)
+  expect(parsed.week()).toBe(5)
+})
+
+dayjs.extend(customParseFormat)
+
+it('graveyard: EqualityOperator at L117 matchIndex <= 1 invalidates first month', () => {
+  const input = 'January'
+  const format = 'MMMM'
+  expect(dayjs(input, format).isValid()).toBe(true)
+})
+
+test('graveyard: ArrayDeclaration at L122 parses Y token correctly', () => {
+  const result = dayjs('2018', 'Y')
+  expect(result.year()).toBe(2018)
+})
+
+it('graveyard: Regex at L3 correctly parses single week token w', () => {
+  const input = '2024-w1'
+  const format = 'YYYY-[w]w'
+  expect(dayjs(input, format).isValid()).toBe(true)
+})
+
+dayjs.extend(customParseFormat)
+
+it('graveyard: Regex at L3 YYY parses 3-digit year properly instead of falling back to YY', () => {
+  expect(dayjs('201', 'YYY').year()).toBe(1901)
+})
+
+test('graveyard: Regex at L10 parses a signed year with plus sign correctly', () => {
+  const result = dayjs('+2019-05-02', 'Y-MM-DD')
+  expect(result.format('YYYY-MM-DD')).toBe('2019-05-02')
+})
+
+test('graveyard: ArrayDeclaration at L101 parses week token w with match1to2 and addInput', () => {
+  const result = dayjs('5', 'w')
+  expect(result.isValid()).toBe(true)
+  expect(result.week()).toBe(5)
+})
+
+test('graveyard: StringLiteral at L122 adds the year input correctly for Y token', () => {
+  const result = dayjs('2020', 'Y')
+  expect(result.year()).toBe(2020)
 })
