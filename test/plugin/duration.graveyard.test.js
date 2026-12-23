@@ -86,3 +86,7 @@ test('graveyard: ConditionalExpression at L149 negative months produces negative
 test('graveyard: Regex at L12 parses multi-digit months', () => {
   expect(dayjs.duration('P11M').toISOString()).toBe('P11M')
 })
+
+test('graveyard: Regex at L13 leaves multi-character escaped format text unformatted', () => {
+  expect(dayjs.duration(1, 'years').format('[YY]')).toBe('YY')
+})
