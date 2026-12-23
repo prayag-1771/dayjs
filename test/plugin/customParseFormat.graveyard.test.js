@@ -91,3 +91,10 @@ test('graveyard: StringLiteral at L96 fails to match bracketed locale ordinals',
   const result = dayjs('2018-05-0e', 'YYYY-MM-Do', 'bracketed-ordinal')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-01')
 })
+
+test('graveyard: BlockStatement at L96 does nothing when a locale ordinal matches the Do input', () => {
+  // ordinal labels start at 101, so '115th' names the 15th day of the month
+  dayjs.locale({ name: 'hundred-based-ordinal', ordinal: n => `[${n + 100}th]` }, null, true)
+  const result = dayjs('2018-05-115th', 'YYYY-MM-Do', 'hundred-based-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-15')
+})
