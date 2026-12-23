@@ -3,6 +3,7 @@ import dayjs from '../../src'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import weekOfYear from '../../src/plugin/weekOfYear'
 import utc from '../../src/plugin/utc'
+import devHelper from '../../src/plugin/devHelper'
 
 dayjs.extend(customParseFormat)
 
@@ -181,4 +182,13 @@ test('graveyard: BlockStatement at L202 drops the early UTC return and falls thr
   // the week token is only applied to local parsing; this also tells the paths apart in a UTC zone
   const withWeek = dayjs.utc('2018-05-02 30', 'YYYY-MM-DD w')
   expect(withWeek.format('YYYY-MM-DD')).toBe('2018-05-02')
+})
+
+test('graveyard: BooleanLiteral at L218 devHelper wrongly warns that customParseFormat is not enabled', () => {
+  dayjs.extend(devHelper)
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {})
+  const result = dayjs('2018-05-02', 'YYYY-MM-DD')
+  expect(warn).not.toHaveBeenCalled()
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-02')
+  warn.mockRestore()
 })
