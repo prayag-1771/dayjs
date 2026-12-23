@@ -38,3 +38,7 @@ test('graveyard: Regex at L12 parses multi-digit days', () => {
 test('graveyard: Regex at L12 parses time duration without an hours component', () => {
   expect(dayjs.duration('PT1M').toISOString()).toBe('PT1M')
 })
+
+test('graveyard: Regex at L12 parses hours with an explicit plus sign', () => {
+  expect(dayjs.duration('PT+1H').asMilliseconds()).toBe(3600000)
+})
