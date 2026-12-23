@@ -50,3 +50,9 @@ test('graveyard: ConditionalExpression at L95 never looks up the Do input among 
   const result = dayjs('2018-05-30d', 'YYYY-MM-Do', 'zero-based-ordinal-31')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-31')
 })
+
+test('graveyard: ConditionalExpression at L94 rejects Do input when the locale has no ordinal function', () => {
+  dayjs.locale({ name: 'no-ordinal', ordinal: null }, null, true)
+  const result = dayjs('2018-05-1st', 'YYYY-MM-Do', 'no-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-01')
+})
