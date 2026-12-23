@@ -151,3 +151,9 @@ test('graveyard: StringLiteral at L122 adds the year input correctly for Y token
   const result = dayjs('2020', 'Y')
   expect(result.year()).toBe(2020)
 })
+
+test('graveyard: Regex at L158 keeps a closing bracket inside an escaped literal', () => {
+  // only the outer brackets escape, so the literal is 'Q]1' and its digit is not part of the year
+  const result = dayjs('Q]12018-05-02', '[Q]1]YYYY-MM-DD')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-02')
+})
