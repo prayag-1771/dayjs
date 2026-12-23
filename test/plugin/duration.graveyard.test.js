@@ -82,3 +82,7 @@ describe('duration graveyard', () => {
 test('graveyard: ConditionalExpression at L149 negative months produces negative sign in ISO string', () => {
   expect(dayjs.duration({ months: -1 }).toISOString()).toBe('-P1M')
 })
+
+test('graveyard: Regex at L12 parses multi-digit months', () => {
+  expect(dayjs.duration('P11M').toISOString()).toBe('P11M')
+})
