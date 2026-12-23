@@ -125,3 +125,7 @@ test('graveyard: StringLiteral at L268 adding a duration drops the millisecond u
   dayjs.prototype.add = originalAdd
   expect(result.valueOf() - start.valueOf()).toBe(1)
 })
+
+test('graveyard: ConditionalExpression at L291 subtract with number and unit is treated as a duration', () => {
+  expect(dayjs('2020-01-02').subtract(1, 'day').format('YYYY-MM-DD')).toBe('2020-01-01')
+})
