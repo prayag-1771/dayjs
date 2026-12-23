@@ -77,3 +77,10 @@ test('graveyard: BlockStatement at L95 leaves a matched locale ordinal unassigne
   const result = dayjs('2018-05-103rd', 'YYYY-MM-Do', 'offset-ordinal')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-03')
 })
+
+test('graveyard: ConditionalExpression at L96 ignores a matching locale ordinal and keeps the raw digits as the day', () => {
+  // '1bis' is the label of the 2nd day, so its digits differ from the day it names
+  dayjs.locale({ name: 'bis-ordinal', ordinal: n => `${n - 1}[bis]` }, null, true)
+  const result = dayjs('2018-05-1bis', 'YYYY-MM-Do', 'bis-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-02')
+})
