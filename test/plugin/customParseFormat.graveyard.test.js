@@ -198,3 +198,10 @@ test('graveyard: ConditionalExpression at L244 strict parsing registers a bogus 
   dayjs('2018-05-02', 'YYYY-MM-DD', true)
   expect(dayjs().locale('undefined').locale()).toBe('en')
 })
+
+test('graveyard: BooleanLiteral at L244 strict flag is loaded as a locale and breaks formatting with an unknown locale', () => {
+  dayjs('2018-05-02', 'YYYY-MM-DD', true)
+  // 'undefined' was never registered, so the instance must keep formatting in English
+  const result = dayjs('2018-05-02', 'YYYY-MM-DD').locale('undefined')
+  expect(result.format('dddd, MMMM D')).toBe('Wednesday, May 2')
+})
