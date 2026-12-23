@@ -40,3 +40,15 @@ test('graveyard: UnaryOperator at L288 YY gives last two digits of a three-digit
 test('graveyard: ConditionalExpression at L291 M formats a single-digit month without padding', () => {
   expect(dayjs(new Date(2020, 0, 1)).format('M')).toBe('1')
 })
+
+test('graveyard: ArithmeticOperator at L353 day diff across a DST change loses a day', () => {
+  const start = new Date(Date.UTC(2020, 2, 28, 0))
+  const end = new Date(Date.UTC(2020, 2, 28, 23))
+  // simulate clocks moving forward one hour between start and end, whatever the host time zone
+  const spy = jest.spyOn(Date.prototype, 'getTimezoneOffset').mockImplementation(function () {
+    return this.valueOf() < end.valueOf() ? 0 : -60
+  })
+  const days = dayjs(end).diff(start, 'day')
+  spy.mockRestore()
+  expect(days).toBe(1)
+})
