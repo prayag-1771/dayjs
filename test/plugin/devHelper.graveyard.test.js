@@ -109,3 +109,21 @@ it('graveyard: LogicalOperator at L15 does not warn when only one argument is pa
     dayjs.p.customParseFormat = hasCustomParseFormat
   }
 })
+
+dayjs.extend(devHelper)
+
+beforeEach(() => {
+  MockDate.set(new Date())
+})
+
+afterEach(() => {
+  MockDate.reset()
+})
+
+global.console.warn = jest.genMockFunction()
+
+it('graveyard: EqualityOperator at L15 does not warn when only one argument is passed', () => {
+  const consoleSpy = jest.spyOn(console, 'warn')
+  dayjs('2020')
+  expect(consoleSpy).not.toHaveBeenCalledWith('To parse a date-time string like 2020 using the given format, you should enable customParseFormat plugin first. https://day.js.org/docs/en/parse/string-format')
+})
