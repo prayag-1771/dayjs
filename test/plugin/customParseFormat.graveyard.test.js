@@ -84,3 +84,10 @@ test('graveyard: ConditionalExpression at L96 ignores a matching locale ordinal 
   const result = dayjs('2018-05-1bis', 'YYYY-MM-Do', 'bis-ordinal')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-02')
 })
+
+test('graveyard: StringLiteral at L96 fails to match bracketed locale ordinals', () => {
+  // the brackets only escape the suffix, so '0e' is the label of the 1st day
+  dayjs.locale({ name: 'bracketed-ordinal', ordinal: n => `${n - 1}[e]` }, null, true)
+  const result = dayjs('2018-05-0e', 'YYYY-MM-Do', 'bracketed-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-01')
+})
