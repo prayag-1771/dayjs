@@ -102,3 +102,7 @@ test('graveyard: CallExpression at L66 no-argument duration formats as all zeros
 test('graveyard: LogicalOperator at L149 negative years with positive months loses minus sign', () => {
   expect(dayjs.duration({ years: -1, months: 2 }).toISOString()).toBe('-P1Y2M')
 })
+
+test('graveyard: ConditionalExpression at L195 milliseconds() does not wrap overflow from object input', () => {
+  expect(dayjs.duration({ milliseconds: 1500 }).milliseconds()).toBe(500)
+})
