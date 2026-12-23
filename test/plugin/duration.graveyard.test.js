@@ -50,3 +50,7 @@ test('graveyard: Regex at L12 parses negative minutes', () => {
 test('graveyard: Regex at L12 parses negative seconds', () => {
   expect(dayjs.duration('PT-5S').asMilliseconds()).toBe(-5000)
 })
+
+test('graveyard: Regex at L13 keeps brackets around escaped format text', () => {
+  expect(dayjs.duration(1, 'years').format('YYYY [a]')).toBe('0001 a')
+})
