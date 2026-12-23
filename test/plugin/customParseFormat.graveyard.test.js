@@ -32,7 +32,34 @@ test('graveyard: UnaryOperator at L25 subtracts the offset minutes instead of ad
   expect(result.toISOString()).toBe('2018-05-02T13:45:00.000Z')
 })
 
+test('graveyard: BooleanLiteral at L94 ignores the locale ordinal function when parsing Do', () => {
+  // ordinal labels are zero-based, so '4d' names the 5th day of the month
+  dayjs.locale({ name: 'zero-based-ordinal', ordinal: n => `${n - 1}d` }, null, true)
+  const result = dayjs('2018-05-4d', 'YYYY-MM-Do', 'zero-based-ordinal')
+  expect(result.date()).toBe(5)
+})
+
 test('graveyard: Regex at L93 keeps every digit of a multi-digit Do day with an upper-case suffix', () => {
   const result = dayjs('2018-05-12TH', 'YYYY-MM-Do')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-12')
+})
+
+test('graveyard: ConditionalExpression at L95 never looks up the Do input among the locale ordinals', () => {
+  // ordinal labels are zero-based, so '30d' names the 31st day of the month
+  dayjs.locale({ name: 'zero-based-ordinal-31', ordinal: n => `[${n - 1}d]` }, null, true)
+  const result = dayjs('2018-05-30d', 'YYYY-MM-Do', 'zero-based-ordinal-31')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-31')
+})
+
+test('graveyard: ConditionalExpression at L94 rejects Do input when the locale has no ordinal function', () => {
+  dayjs.locale({ name: 'no-ordinal', ordinal: null }, null, true)
+  const result = dayjs('2018-05-1st', 'YYYY-MM-Do', 'no-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-01')
+})
+
+test('graveyard: EqualityOperator at L95 skips the 31st when matching locale ordinals', () => {
+  // ordinal labels count back from the end of the month, so '1ult' names the 31st
+  dayjs.locale({ name: 'countdown-ordinal', ordinal: n => `${32 - n}ult` }, null, true)
+  const result = dayjs('2018-05-1ult', 'YYYY-MM-Do', 'countdown-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-31')
 })
