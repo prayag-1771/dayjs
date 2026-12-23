@@ -42,3 +42,7 @@ test('graveyard: Regex at L12 parses time duration without an hours component', 
 test('graveyard: Regex at L12 parses hours with an explicit plus sign', () => {
   expect(dayjs.duration('PT+1H').asMilliseconds()).toBe(3600000)
 })
+
+test('graveyard: Regex at L12 parses negative minutes', () => {
+  expect(dayjs.duration('PT-5M').asMilliseconds()).toBe(-300000)
+})
