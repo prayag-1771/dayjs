@@ -122,6 +122,12 @@ afterEach(() => {
 
 global.console.warn = jest.genMockFunction()
 
+it('graveyard: ConditionalExpression at L22 does not warn when a locale object is provided for an unloaded locale', () => {
+  const consoleSpy = jest.spyOn(console, 'warn')
+  dayjs.locale('x-graveyard', { name: 'x-graveyard' }, true)
+  expect(consoleSpy).not.toHaveBeenCalledWith('Guessing you may want to use locale x-graveyard, you have to load it before using it. https://day.js.org/docs/en/i18n/loading-into-nodejs')
+})
+
 it('graveyard: EqualityOperator at L15 does not warn when only one argument is passed', () => {
   const consoleSpy = jest.spyOn(console, 'warn')
   dayjs('2020')
