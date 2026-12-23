@@ -63,3 +63,38 @@ test('graveyard: EqualityOperator at L95 skips the 31st when matching locale ord
   const result = dayjs('2018-05-1ult', 'YYYY-MM-Do', 'countdown-ordinal')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-31')
 })
+
+test('graveyard: EqualityOperator at L95 never runs the ordinal lookup, keeping the raw digits as the day', () => {
+  // ordinal labels count back from the end of the month, so '12ult' names the 20th
+  dayjs.locale({ name: 'countdown-ordinal-20', ordinal: n => `${32 - n}ult` }, null, true)
+  const result = dayjs('2018-05-12ult', 'YYYY-MM-Do', 'countdown-ordinal-20')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-20')
+})
+
+test('graveyard: BlockStatement at L95 leaves a matched locale ordinal unassigned to the day', () => {
+  // ordinal labels are offset by 100, so '103rd' names the 3rd day of the month
+  dayjs.locale({ name: 'offset-ordinal', ordinal: n => `${n + 100}[rd]` }, null, true)
+  const result = dayjs('2018-05-103rd', 'YYYY-MM-Do', 'offset-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-03')
+})
+
+test('graveyard: ConditionalExpression at L96 ignores a matching locale ordinal and keeps the raw digits as the day', () => {
+  // '1bis' is the label of the 2nd day, so its digits differ from the day it names
+  dayjs.locale({ name: 'bis-ordinal', ordinal: n => `${n - 1}[bis]` }, null, true)
+  const result = dayjs('2018-05-1bis', 'YYYY-MM-Do', 'bis-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-02')
+})
+
+test('graveyard: StringLiteral at L96 fails to match bracketed locale ordinals', () => {
+  // the brackets only escape the suffix, so '0e' is the label of the 1st day
+  dayjs.locale({ name: 'bracketed-ordinal', ordinal: n => `${n - 1}[e]` }, null, true)
+  const result = dayjs('2018-05-0e', 'YYYY-MM-Do', 'bracketed-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-01')
+})
+
+test('graveyard: BlockStatement at L96 does nothing when a locale ordinal matches the Do input', () => {
+  // ordinal labels start at 101, so '115th' names the 15th day of the month
+  dayjs.locale({ name: 'hundred-based-ordinal', ordinal: n => `[${n + 100}th]` }, null, true)
+  const result = dayjs('2018-05-115th', 'YYYY-MM-Do', 'hundred-based-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-15')
+})
