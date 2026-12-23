@@ -56,3 +56,10 @@ test('graveyard: ConditionalExpression at L94 rejects Do input when the locale h
   const result = dayjs('2018-05-1st', 'YYYY-MM-Do', 'no-ordinal')
   expect(result.format('YYYY-MM-DD')).toBe('2018-05-01')
 })
+
+test('graveyard: EqualityOperator at L95 skips the 31st when matching locale ordinals', () => {
+  // ordinal labels count back from the end of the month, so '1ult' names the 31st
+  dayjs.locale({ name: 'countdown-ordinal', ordinal: n => `${32 - n}ult` }, null, true)
+  const result = dayjs('2018-05-1ult', 'YYYY-MM-Do', 'countdown-ordinal')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-31')
+})
