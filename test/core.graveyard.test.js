@@ -32,3 +32,7 @@ test('graveyard: EqualityOperator at L281 noon is formatted as PM', () => {
   const noon = dayjs(new Date(2020, 0, 1, 12, 0, 0))
   expect(noon.format('A a')).toBe('PM pm')
 })
+
+test('graveyard: UnaryOperator at L288 YY gives last two digits of a three-digit year', () => {
+  expect(dayjs(new Date(999, 0, 1)).format('YY')).toBe('99')
+})
