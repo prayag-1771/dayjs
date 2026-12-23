@@ -64,3 +64,11 @@ test('graveyard: ArithmeticOperator at L369 week diff across a DST change loses 
   spy.mockRestore()
   expect(weeks).toBe(1)
 })
+
+test('graveyard: ArithmeticOperator at L372 day diff between different UTC offsets applies the offset gap backwards', () => {
+  dayjs.extend(utc)
+  const start = dayjs('2019-01-01T00:00:00Z').utcOffset(60)
+  const end = dayjs('2019-01-02T00:00:00Z').utcOffset(120)
+  // 24 elapsed hours plus the 1 hour offset gap is 25 wall-clock hours
+  expect(end.diff(start, 'day', true)).toBe(25 / 24)
+})
