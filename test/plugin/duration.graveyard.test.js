@@ -98,3 +98,7 @@ test('graveyard: ConditionalExpression at L64 unparseable string is treated as z
 test('graveyard: CallExpression at L66 no-argument duration formats as all zeros', () => {
   expect(dayjs.duration().format()).toBe('0000-00-00T00:00:00')
 })
+
+test('graveyard: LogicalOperator at L149 negative years with positive months loses minus sign', () => {
+  expect(dayjs.duration({ years: -1, months: 2 }).toISOString()).toBe('-P1Y2M')
+})
