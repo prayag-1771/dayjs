@@ -26,3 +26,13 @@ test('graveyard: ArithmeticOperator at L25 adds the offset minutes to the offset
   const result = dayjs('2018-05-02 01:02:03 +01:30', 'YYYY-MM-DD HH:mm:ss Z')
   expect(result.toISOString()).toBe('2018-05-01T23:32:03.000Z')
 })
+
+test('graveyard: UnaryOperator at L25 subtracts the offset minutes instead of adding them', () => {
+  const result = dayjs('2018-05-02 10:00 -03:45', 'YYYY-MM-DD HH:mm Z')
+  expect(result.toISOString()).toBe('2018-05-02T13:45:00.000Z')
+})
+
+test('graveyard: Regex at L93 keeps every digit of a multi-digit Do day with an upper-case suffix', () => {
+  const result = dayjs('2018-05-12TH', 'YYYY-MM-Do')
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-12')
+})
