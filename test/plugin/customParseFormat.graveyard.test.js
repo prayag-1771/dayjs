@@ -2,6 +2,8 @@ import MockDate from 'mockdate'
 import dayjs from '../../src'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import weekOfYear from '../../src/plugin/weekOfYear'
+import utc from '../../src/plugin/utc'
+import devHelper from '../../src/plugin/devHelper'
 
 dayjs.extend(customParseFormat)
 
@@ -164,4 +166,42 @@ test('graveyard: EqualityOperator at L193 month 00 rolls back to December of the
   const result = dayjs('00-15', 'MM-DD')
   MockDate.reset()
   expect(result.format('YYYY-MM-DD')).toBe('2019-06-15')
+})
+
+test('graveyard: ConditionalExpression at L202 parses UTC input as local time', () => {
+  // only distinguishable when the machine's time zone is not UTC
+  dayjs.extend(utc)
+  const result = dayjs.utc('2018-05-02 01:02:03', 'YYYY-MM-DD HH:mm:ss')
+  expect(result.toISOString()).toBe('2018-05-02T01:02:03.000Z')
+})
+
+test('graveyard: BlockStatement at L202 drops the early UTC return and falls through to local parsing', () => {
+  dayjs.extend(utc)
+  const result = dayjs.utc('2018-05-02 01:02:03', 'YYYY-MM-DD HH:mm:ss')
+  expect(result.valueOf()).toBe(Date.UTC(2018, 4, 2, 1, 2, 3))
+  // the week token is only applied to local parsing; this also tells the paths apart in a UTC zone
+  const withWeek = dayjs.utc('2018-05-02 30', 'YYYY-MM-DD w')
+  expect(withWeek.format('YYYY-MM-DD')).toBe('2018-05-02')
+})
+
+test('graveyard: BooleanLiteral at L218 devHelper wrongly warns that customParseFormat is not enabled', () => {
+  dayjs.extend(devHelper)
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {})
+  const result = dayjs('2018-05-02', 'YYYY-MM-DD')
+  expect(warn).not.toHaveBeenCalled()
+  expect(result.format('YYYY-MM-DD')).toBe('2018-05-02')
+  warn.mockRestore()
+})
+
+test('graveyard: ConditionalExpression at L244 strict parsing registers a bogus "undefined" locale', () => {
+  // the strict flag is not a locale name, so it must not be loaded as one
+  dayjs('2018-05-02', 'YYYY-MM-DD', true)
+  expect(dayjs().locale('undefined').locale()).toBe('en')
+})
+
+test('graveyard: BooleanLiteral at L244 strict flag is loaded as a locale and breaks formatting with an unknown locale', () => {
+  dayjs('2018-05-02', 'YYYY-MM-DD', true)
+  // 'undefined' was never registered, so the instance must keep formatting in English
+  const result = dayjs('2018-05-02', 'YYYY-MM-DD').locale('undefined')
+  expect(result.format('dddd, MMMM D')).toBe('Wednesday, May 2')
 })
